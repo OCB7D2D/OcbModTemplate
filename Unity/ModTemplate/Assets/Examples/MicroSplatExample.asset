@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eb9b962dd7675847a24903344229fee, type: 3}
+  m_Name: MicroSplatExample
+  m_EditorClassIdentifier: 
+  Size: 1
+  Path: 
+  TexSize: 0
+  WrapMode: 0
+  FilterMode: 2
+  AnisoLevel: 8
+  Textures:
+  - Albedo: {fileID: 2800000, guid: 5ca43052d399c0f4dad8742ea6a1e911, type: 3}
+    Height: {fileID: 2800000, guid: 3f3e16c70f6ba8f4f9c9e9b791ced38c, type: 3}
+    Normal: {fileID: 2800000, guid: b6ac4175b35febe40bd4d0446cc6af21, type: 3}
+    IsNormalSwitched: 1
+    IsNormalInverted: 0
+    IsHeightCentered: 0
+    IsHeightNormalized: 0
+    HeightChannel: 2
+    SmoothChannel: 3
+    OcclusionChannel: 1
+    MetallicChannel: 0
+    Smoothness: {fileID: 2800000, guid: 3f3e16c70f6ba8f4f9c9e9b791ced38c, type: 3}
+    IsRoughness: 0
+    Metallic: {fileID: 2800000, guid: 3f3e16c70f6ba8f4f9c9e9b791ced38c, type: 3}
+    Occlusion: {fileID: 2800000, guid: 3f3e16c70f6ba8f4f9c9e9b791ced38c, type: 3}
+    Emission: {fileID: 0}
+  openTaNames: 0
+  AlbedoTexArrName: '{name}_ta_rgbh'
+  NormTexArrName: '{name}_ta_enen'
+  SmaoTexArrName: '{name}_ta_esmo'
