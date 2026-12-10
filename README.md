@@ -47,6 +47,36 @@ wood resource. Remove the surrounding comment to enable it. Its name
 and description are in `Config/Localization.csv`; update both keys when
 renaming the item. The example uses the game's wood icon.
 
+## Unity example project
+
+Open `Unity/ModTemplate` with Unity 2022.3.62f2, the version used by
+7 Days to Die V3.4. The project includes the game's tags and layers, linear
+color space and the built-in render pipeline. Unity resolves the four
+Git packages in `Packages/manifest.json` when the project opens; these
+follow their `upm@master` branches. Replace them with versioned branches
+if a project needs reproducible package versions.
+
+The `Assets/Examples` folder contains generated sample textures and
+configured assets. Select an asset in Unity and use its Inspector:
+
+- `SplitExample`: [Texture Splitter][splitter] divides the sample
+  albedo into four 64x64 textures with **Create split textures**.
+- `ChannelsExample`: [Texture Channel Packer][channels] combines the
+  sample mask channels, inverts blue and sets alpha to 255. Click
+  **Create Packed Texture** to generate a 128x128 PNG.
+- `MicroSplatExample`: [MicroSplat Array Packer][array] combines the
+  sample albedo, normal and masks into one-layer 128x128 arrays. Click
+  **Generate Texture2D Array** to create the three array assets.
+- `BundleExample`: [Unity Asset Exporter][exporter] includes the sample
+  albedo and exports to `Resources/ModTemplate.unity3d`. Click
+  **Export unity3d resource** to build it; change the output path for
+  your own mod.
+
+Generated textures and arrays appear beside their configuration assets.
+They are examples, not game content; replace the inputs and bundle
+contents for your own mod. Source textures are readable, uncompressed
+and have mipmaps so the tools can process them.
+
 ## Automated localizations
 
 Install Perl with `Text::CSV`, `JSON` and `LWP::UserAgent` (including
@@ -320,3 +350,9 @@ as in the original scripts.
 - Migrate the Visual Studio project to SDK-style .NET
 - Use MSBuild for batch builds and derive assembly versions from ModInfo.xml
   (GitHub Actions uses its run number as the file-version revision)
+- Initial Harmony, localization and Unity project examples
+
+[splitter]: https://github.com/OCB7D2D/UnityTextureSplitter
+[channels]: https://github.com/OCB7D2D/UnityTextureChannelPacker
+[array]: https://github.com/OCB7D2D/UnityMicroSplatArrayPacker
+[exporter]: https://github.com/OCB7D2D/UnityAssetExporter
