@@ -1,0 +1,4 @@
+# API credentials must remain local.
+translate.key
+*.key
+.env
