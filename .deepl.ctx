@@ -1,0 +1,3 @@
+OcbModTemplate is a starter project for authors of 7 Days to Die game mods. Its sample item is a physical inventory object in the game. The item name and description demonstrate how a mod supplies localized text; template means a starter mod project.
+
+Item names appear in narrow inventory slots and lists, so they are intentionally compact. Descriptions can use complete sentences. Technical identifiers and formatting markers remain unchanged.
