@@ -4,6 +4,14 @@ Shared starting point for future 7 Days to Die mods. The translation
 scripts are the master copies; the included item and localization are
 examples, and no game assets are included.
 
+## Git configuration
+
+The root `.gitignore` excludes build artifacts, local translation data,
+`.key` files and `.env`. The Unity project's `.gitignore` keeps its
+package manifest and shared settings while excluding generated files.
+The root `.gitattributes` sets text line endings and marks common binary
+assets. Root `package*.json*` files are ignored as local tooling files.
+
 ## Example Harmony mod
 
 `ModTemplate` is a minimal 7 Days to Die V3.4 code mod. Its `InitMod`
@@ -351,10 +359,11 @@ as in the original scripts.
 
 ## Changelog
 
-### Unreleased
+### Version 0.1.0
 
 - Add GitHub Actions build and release workflow
 - Migrate the Visual Studio project to SDK-style .NET
+- Rebuild when ModInfo.xml changes in Visual Studio or MSBuild
 - Use MSBuild for batch builds and derive assembly versions from ModInfo.xml
   (GitHub Actions uses its run number as the file-version revision)
 - Initial Harmony, localization and Unity project examples

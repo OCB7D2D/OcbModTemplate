@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="ModTemplate" />
+	<DisplayName value="OCB Mod Template" />
+	<Description value="Example Harmony mod for 7 Days to Die." />
+	<Website value="https://github.com/OCB7D2D/OcbModTemplate" />
+	<Author value="ocbMaurice" />
+	<Version value="0.1.0" />
+</xml>
