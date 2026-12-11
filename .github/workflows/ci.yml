@@ -1,0 +1,32 @@
+name: OcbModTemplate
+
+on:
+  push:
+    branches:
+      - master
+      - develop
+      - main
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  compile:
+    runs-on: windows-latest
+    name: Windows MSBuild
+
+    steps:
+    - name: Check out repository code
+      uses: actions/checkout@v7
+    - name: Call OCB7D2D compiler action
+      uses: OCB7D2D/OcbModCompiler@master
+      with:
+        v7d2d: 'V3.4'
+        compiler: msbuild
+        name: "OcbModTemplate"
+        version: "${{ github.ref_name }}"
+        token: "${{ secrets.GITHUB_TOKEN }}"
+        OCBTOKEN: "${{ secrets.OCBTOKEN }}"
+        release: ${{ github.ref_type == 'tag' }}

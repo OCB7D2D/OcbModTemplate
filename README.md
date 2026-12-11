@@ -40,6 +40,12 @@ change ModInfo. If packaging fails, inspect the staging directory under
 `build` before removing it and retrying. Rename the mod, assembly, class
 and release settings for a new project.
 
+## GitHub Actions
+
+Pushes to `master`, `develop` and `main` build and package the mod. Version
+tags also create a draft release. Configure the `OCBTOKEN` repository
+secret with read access to the private `OCB7D2D/OCB7D2DCI` dependencies.
+
 ## Example item
 
 `Config/items.xml` contains a commented-out item based on the game's
@@ -347,6 +353,7 @@ as in the original scripts.
 
 ### Unreleased
 
+- Add GitHub Actions build and release workflow
 - Migrate the Visual Studio project to SDK-style .NET
 - Use MSBuild for batch builds and derive assembly versions from ModInfo.xml
   (GitHub Actions uses its run number as the file-version revision)
