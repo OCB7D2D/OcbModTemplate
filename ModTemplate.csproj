@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>build\obj\$(MSBuildProjectName)</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <PATH_7D2D_MANAGED Condition=" '$(PATH_7D2D_MANAGED)' == '' ">..\..\7DaysToDie_Data\Managed</PATH_7D2D_MANAGED>
+    <ProjectGuid>{FA0D1335-7B7B-4A15-81F6-91DBBA6E1C5D}</ProjectGuid>
+    <RootNamespace>ModTemplate</RootNamespace>
+    <AssemblyName>ModTemplate</AssemblyName>
+    <AssemblyTitle>OcbModTemplate</AssemblyTitle>
+    <Product>OCB Mod Template</Product>
+    <Copyright>Copyright © Marcel Greter 2026</Copyright>
+    <TargetFramework>net48</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DisableImplicitFrameworkDefines>true</DisableImplicitFrameworkDefines>
+    <DisableImplicitConfigurationDefines>true</DisableImplicitConfigurationDefines>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugType>full</DebugType>
+    <OutputPath>build\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <OutputPath>build\bin\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony;Assembly-CSharp;mscorlib;LogLibrary;System;System.Core;
+                        System.Xml;System.Xml.Linq;UnityEngine.CoreModule">
+      <HintPath>$(PATH_7D2D_MANAGED)\%(Identity).dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Harmony\**\*.cs" />
+    <Content Include="Config\**\*" />
+    <Content Include="ModInfo.xml" />
+    <UpToDateCheckInput Include="ModInfo.xml" />
+    <CustomAdditionalCompileInputs Include="ModInfo.xml" />
+    <None Include="README.md" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+  <Target Name="SetAssemblyVersionsFromModInfo" BeforeTargets="GetAssemblyAttributes">
+    <XmlPeek XmlInputPath="$(MSBuildProjectDirectory)\ModInfo.xml" Query="/xml/Version/@value">
+      <Output TaskParameter="Result" PropertyName="_ModInfoVersion" />
+    </XmlPeek>
+    <Error Condition="'$(_ModInfoVersion)' == ''" Text="Could not read Version/@value from ModInfo.xml." />
+    <PropertyGroup>
+      <_FileVersionRevision Condition="'$(GITHUB_ACTIONS)' == 'true'">$(GITHUB_RUN_NUMBER)</_FileVersionRevision>
+      <_FileVersionRevision Condition="'$(GITHUB_ACTIONS)' != 'true'">0</_FileVersionRevision>
+    </PropertyGroup>
+    <Error Condition="'$(GITHUB_ACTIONS)' == 'true' and '$(_FileVersionRevision)' == ''" Text="GITHUB_RUN_NUMBER must be set in GitHub Actions." />
+    <PropertyGroup>
+      <AssemblyVersion>$(_ModInfoVersion).0</AssemblyVersion>
+      <FileVersion>$(_ModInfoVersion).$(_FileVersionRevision)</FileVersion>
+      <InformationalVersion>$(_ModInfoVersion)</InformationalVersion>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="CopyBuiltModAssembly" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipModAssemblyCopy)' != 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(MSBuildProjectDirectory)\$(TargetFileName)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

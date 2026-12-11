@@ -93,3 +93,11 @@ DeepL as `ZH-HANT` instead of using ambiguous character conversion.
 Language availability depends on the DeepL account and API; unsupported
 languages fail explicitly. `koreana` remains excluded from the batch,
 as in the original scripts.
+
+## Changelog
+
+### Unreleased
+
+- Migrate the Visual Studio project to SDK-style .NET
+- Use MSBuild for batch builds and derive assembly versions from ModInfo.xml
+  (GitHub Actions uses its run number as the file-version revision)
