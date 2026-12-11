@@ -4,6 +4,42 @@ Shared starting point for future 7 Days to Die mods. The translation
 scripts are the master copies; no localization files or game assets
 are included yet.
 
+## Example Harmony mod
+
+`ModTemplate` is a minimal 7 Days to Die V3.4 code mod. Its `InitMod`
+logs `OCB Harmony Patch: ModTemplate` and applies Harmony patches in the
+assembly; no example patches are installed by default. Custom code
+requires Easy Anti-Cheat to be disabled.
+
+Open `ModTemplate.sln` in Visual Studio or run `00-CompileModule.bat`
+to build `ModTemplate.dll` with MSBuild (`MSB7D2D` must be on PATH for the batch).
+The Visual Studio project requires a .NET SDK
+and .NET Framework 4.8 reference assemblies (for example, from the targeting
+pack). Set `PATH_7D2D_MANAGED` to the game's managed assemblies to override
+the default path, which expects this mod in the game's `Mods` directory.
+It automatically includes C# files under `Harmony` and files under `Config`;
+Unity project sources are excluded. Building copies the DLL to the mod root
+unless `/p:SkipModAssemblyCopy=true` is set. `ModInfo.xml` supplies assembly and
+informational versions; the file-version revision is zero locally and
+`GITHUB_RUN_NUMBER` when `GITHUB_ACTIONS=true`. Batch arguments are forwarded
+to MSBuild, and failed builds return a nonzero exit code without pausing.
+
+Run `01-CreateRelease.bat` after building, optionally passing a version:
+
+```bat
+01-CreateRelease.bat 0.1.0
+```
+
+The archive is written under `build` with a `ModTemplate` root folder.
+It includes `ModInfo.xml`, `README.md`, the DLL and any `Config`,
+`Resources` or `UIAtlases` directories. Files named `.env` and files
+ending in `.key` are excluded. The default archive version is
+`snapshot`; versions must start with a letter or digit and contain only
+letters, digits, dots, underscores or hyphens. The version does not
+change ModInfo. If packaging fails, inspect the staging directory under
+`build` before removing it and retrying. Rename the mod, assembly, class
+and release settings for a new project.
+
 ## Automated localizations
 
 Install Perl with `Text::CSV`, `JSON` and `LWP::UserAgent` (including

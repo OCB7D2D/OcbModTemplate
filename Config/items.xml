@@ -1,0 +1,11 @@
+<configs>
+  <!--
+  <append xpath="/items">
+    <item name="ocbTemplateItem">
+      <property name="Extends" value="resourceWood" />
+      <property name="CustomIcon" value="resourceWood" />
+      <property name="DescriptionKey" value="ocbTemplateItemDesc" />
+    </item>
+  </append>
+  -->
+</configs>
